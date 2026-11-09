@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "api: build",
+      "program": "${workspaceFolder}/api/bin/Debug/net8.0/ExamManager.Api.dll",
+      "cwd": "${workspaceFolder}/api",
+      "env": { "ASPNETCORE_ENVIRONMENT": "Development" },
+      "stopAtEntry": false
+    }
+  ]
+}

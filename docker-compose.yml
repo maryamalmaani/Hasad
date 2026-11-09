@@ -1,0 +1,41 @@
+# One command to run everything:  docker compose up -d --build
+# Then open http://localhost:8080  (the first account you create becomes the administrator).
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - sqldata:/var/opt/mssql
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      ConnectionStrings__Default: "Server=db,1433;Database=ExamManagerDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env}
+      Seed__Demo: ${SEED_DEMO:-false}
+      App__BaseUrl: "${APP_BASE_URL:-http://localhost:8080}"
+      Email__Host: "${EMAIL_HOST:-}"
+      Email__Port: "${EMAIL_PORT:-587}"
+      Email__EnableSsl: "${EMAIL_SSL:-true}"
+      Email__User: "${EMAIL_USER:-}"
+      Email__Password: "${EMAIL_PASSWORD:-}"
+      Email__From: "${EMAIL_FROM:-Hasad <no-reply@example.com>}"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  ui:
+    build: ./ui
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  sqldata:

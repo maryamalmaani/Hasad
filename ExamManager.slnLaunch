@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "API + UI",
+    "Projects": [
+      { "Path": "api\\ExamManager.Api.csproj", "Action": "Start" },
+      { "Path": "ui\\ExamManager.UI.esproj", "Action": "Start" }
+    ]
+  }
+]
