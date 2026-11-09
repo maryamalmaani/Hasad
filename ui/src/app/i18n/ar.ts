@@ -1,7 +1,7 @@
 export const AR: Record<string, string> = {
   'nav.dashboard': 'لوحة التحكم', 'nav.students': 'الطلاب', 'nav.subjects': 'المواد', 'nav.questions': 'الأسئلة',
   'nav.exams': 'الاختبارات', 'nav.reports': 'التقارير', 'nav.myResults': 'نتائجي', 'nav.users': 'المستخدمون',
-  'nav.account': 'حسابي', 'nav.signout': 'تسجيل الخروج', 'nav.lang': 'English',
+  'nav.account': 'حسابي', 'nav.signout': 'تسجيل الخروج', 'nav.lang': 'English', 'nav.dark': 'الوضع الداكن', 'nav.light': 'الوضع الفاتح',
 
   'role.Admin': 'مدير', 'role.Teacher': 'معلّم', 'role.Student': 'طالب', 'role.User': 'مستخدم (قيد الانتظار)',
 

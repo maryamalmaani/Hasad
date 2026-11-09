@@ -1,7 +1,7 @@
 export const EN: Record<string, string> = {
   'nav.dashboard': 'Dashboard', 'nav.students': 'Students', 'nav.subjects': 'Subjects', 'nav.questions': 'Questions',
   'nav.exams': 'Exams', 'nav.reports': 'Reports', 'nav.myResults': 'My results', 'nav.users': 'Users',
-  'nav.account': 'My account', 'nav.signout': 'Sign out', 'nav.lang': 'العربية',
+  'nav.account': 'My account', 'nav.signout': 'Sign out', 'nav.lang': 'العربية', 'nav.dark': 'Dark mode', 'nav.light': 'Light mode',
 
   'role.Admin': 'Administrator', 'role.Teacher': 'Teacher', 'role.Student': 'Student', 'role.User': 'User (pending)',
 

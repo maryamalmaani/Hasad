@@ -225,3 +225,46 @@ input.ng-invalid.ng-touched,select.ng-invalid.ng-touched,textarea.ng-invalid.ng-
 
 .forgot{align-self:flex-end;font-size:13px;margin-top:-6px}
 .auth-card .btn:not(.primary){margin-top:4px}
+
+/* ---- dark mode (toggle in the sidebar; screen only so printing stays light) ---- */
+@media screen{
+  html[data-theme=dark]{
+    color-scheme:dark;
+    --green:#0e2a20; --green-2:#1a4a3a; --gold-d:#f0c766;
+    --paper:#0d1411; --card:#17221c; --line:#2a3b32;
+    --text:#e6eee8; --muted:#9bab9f;
+    --brand:#2f8a68; --brand-d:#7fd1a8; --brand-l:#1c3a2d;
+    --red:#ff7b7f; --red-l:#3a1d20; --amber-l:#3a2f12;
+  }
+  html[data-theme=dark] input,
+  html[data-theme=dark] select,
+  html[data-theme=dark] textarea,
+  html[data-theme=dark] .btn,
+  html[data-theme=dark] .seg button,
+  html[data-theme=dark] .demo{background:var(--card)}
+  html[data-theme=dark] .btn.primary{background:var(--brand);color:#fff}
+  html[data-theme=dark] .btn.primary:hover{background:var(--green-2)}
+  html[data-theme=dark] .btn.danger{background:transparent}
+  html[data-theme=dark] .btn:hover{background:#1f2d26}
+  html[data-theme=dark] .btn.danger:hover{background:var(--red-l)}
+  html[data-theme=dark] .seg button.on{background:var(--brand);color:#fff}
+  html[data-theme=dark] table.data th{background:#1c2a23}
+  html[data-theme=dark] table.data tbody tr:hover{background:#1c2922}
+  html[data-theme=dark] .opt:hover{border-color:#456155}
+  html[data-theme=dark] .opt.sel .k{background:var(--brand)}
+  html[data-theme=dark] .tag.key{color:var(--gold-d)}
+  html[data-theme=dark] .notice{color:var(--brand-d)}
+  html[data-theme=dark] .notice.info{color:var(--gold-d)}
+  html[data-theme=dark] .pw-rules li.ok{color:var(--brand-d)}
+  html[data-theme=dark] .vbars i,
+  html[data-theme=dark] .hbar.l3 i,
+  html[data-theme=dark] .pw-meter i.s4{background:var(--brand)}
+  html[data-theme=dark] .hbar.l2 i,
+  html[data-theme=dark] .pw-meter i.s3{background:#3fa57f}
+  html[data-theme=dark] .vbars i.zero{background:var(--line)}
+  html[data-theme=dark] .avatar.big,
+  html[data-theme=dark] .person .avatar{background:var(--green-2)}
+  html[data-theme=dark] .link{color:var(--brand-d)}
+  html[data-theme=dark] input::placeholder,
+  html[data-theme=dark] textarea::placeholder{color:#6f8176}
+}
